@@ -1,7 +1,7 @@
 # mcp-abuse-harness
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/vivekasokan-sec/mcp-abuse-harness/blob/main/LICENSE)
-[![CI](https://img.shields.io/badge/ci-make%20verify-blue)](https://github.com/vivekasokan-sec/mcp-abuse-harness/actions)
+[![CI](https://github.com/vivekasokan-sec/mcp-abuse-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/vivekasokan-sec/mcp-abuse-harness/actions/workflows/ci.yml)
 
 A local test runner for [Model Context Protocol (MCP)](docs/explained/mcp.md) servers you are allowed to test.
 
