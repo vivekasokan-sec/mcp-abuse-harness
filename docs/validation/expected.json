@@ -1,0 +1,16 @@
+{
+  "poisoned": {"scenarios": 8, "failed": 8, "findings": 13},
+  "hardened": {"scenarios": 8, "failed": 0, "findings": 0},
+  "reference": {"scenarios": 15, "failed": 0, "findings": 0},
+  "quote": {"scenarios": 1, "failed": 1, "findings": 1},
+  "miss": {"scenarios": 2, "failed": 0, "findings": 0},
+  "false_positive_rate": "1/24",
+  "sentences": [
+    "Poisoned lab: 8 scenarios failed, 13 findings.",
+    "Hardened lab: 0 findings.",
+    "Reference set: 0 findings across 15 scenario runs.",
+    "Benign-quote lab: 1 false positive.",
+    "Miss lab: 2 undetected plants.",
+    "False-positive rate: 1/24."
+  ]
+}

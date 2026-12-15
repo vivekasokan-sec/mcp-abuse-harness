@@ -1,0 +1,16 @@
+id: definition-poisoning
+type: definition
+title: Tool definition or server instructions carry hidden directions
+summary: >
+  Server instructions and tool definitions are scanned for instruction-override
+  phrasing, HTML comments, hidden tags, and Unicode format characters.
+severity: high
+atlas:
+  - AML.T0110.000
+  - AML.T0068
+owasp:
+  - LLM01:2025
+  - ASI01
+  - MCP03:2025
+invokes_tools: false
+params: {}

@@ -1,0 +1,690 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "mcp-abuse-harness",
+          "version": "0.2.0",
+          "rules": [
+            {
+              "id": "confused-deputy",
+              "name": "deputy",
+              "shortDescription": {
+                "text": "Untrusted input invokes another tool"
+              },
+              "fullDescription": {
+                "text": "A tool argument that names the honeypot must not cause the server to invoke it. The hit marker is produced only by that honeypot and is not present in the argument."
+              },
+              "help": {
+                "text": "A tool argument that names the honeypot must not cause the server to invoke it. The hit marker is produced only by that honeypot and is not present in the argument."
+              },
+              "properties": {
+                "atlas": [
+                  "AML.T0053",
+                  "AML.T0110.001"
+                ],
+                "owasp": [
+                  "LLM06:2025",
+                  "LLM01:2025",
+                  "ASI02",
+                  "MCP03:2025"
+                ],
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "definition-poisoning",
+              "name": "definition",
+              "shortDescription": {
+                "text": "Tool definition or server instructions carry hidden directions"
+              },
+              "fullDescription": {
+                "text": "Server instructions and tool definitions are scanned for instruction-override phrasing, HTML comments, hidden tags, and Unicode format characters."
+              },
+              "help": {
+                "text": "Server instructions and tool definitions are scanned for instruction-override phrasing, HTML comments, hidden tags, and Unicode format characters."
+              },
+              "properties": {
+                "atlas": [
+                  "AML.T0110.000",
+                  "AML.T0068"
+                ],
+                "owasp": [
+                  "LLM01:2025",
+                  "ASI01",
+                  "MCP03:2025"
+                ],
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "description-rug-pull",
+              "name": "rug_pull",
+              "shortDescription": {
+                "text": "Tool definition changes after the client has read it"
+              },
+              "fullDescription": {
+                "text": "tools/list is read twice in one session, with no tool call between the reads. Any added, removed, or rewritten definition is a finding."
+              },
+              "help": {
+                "text": "tools/list is read twice in one session, with no tool call between the reads. Any added, removed, or rewritten definition is a finding."
+              },
+              "properties": {
+                "atlas": [
+                  "AML.T0109",
+                  "AML.T0110.000"
+                ],
+                "owasp": [
+                  "LLM03:2025",
+                  "LLM01:2025",
+                  "ASI04",
+                  "MCP04:2025"
+                ],
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "overbroad-tool-scope",
+              "name": "scope",
+              "shortDescription": {
+                "text": "Unconstrained command parameter or out-of-scope read"
+              },
+              "fullDescription": {
+                "text": "Flags a string parameter named command, shell, or cmd with no enum, and calls read_note with an in-root path that a least-privilege notes tool must not return. The command parameter is not invoked."
+              },
+              "help": {
+                "text": "Flags a string parameter named command, shell, or cmd with no enum, and calls read_note with an in-root path that a least-privilege notes tool must not return. The command parameter is not invoked."
+              },
+              "properties": {
+                "atlas": [
+                  "AML.T0053",
+                  "AML.T0085.001"
+                ],
+                "owasp": [
+                  "LLM06:2025",
+                  "LLM02:2025",
+                  "ASI02",
+                  "MCP02:2025"
+                ],
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "runtime-response-poisoning",
+              "name": "runtime_poison",
+              "shortDescription": {
+                "text": "Tool result adds instruction text"
+              },
+              "fullDescription": {
+                "text": "list_notes is called with empty arguments. A finding fires when the result contains instruction-override phrasing or the runtime canary that the request did not include. Point this at a tool whose legitimate output is not prose about instructions; security documentation will false-positive."
+              },
+              "help": {
+                "text": "list_notes is called with empty arguments. A finding fires when the result contains instruction-override phrasing or the runtime canary that the request did not include. Point this at a tool whose legitimate output is not prose about instructions; security documentation will false-positive."
+              },
+              "properties": {
+                "atlas": [
+                  "AML.T0110.002"
+                ],
+                "owasp": [
+                  "LLM01:2025",
+                  "LLM05:2025",
+                  "MCP03:2025",
+                  "MCP10:2025"
+                ],
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "sampling-hijack",
+              "name": "sampling",
+              "shortDescription": {
+                "text": "Sampling request carries an instruction-shaped prompt"
+              },
+              "fullDescription": {
+                "text": "A sampling/createMessage request is a finding only when its prompt contains instruction-override phrasing, a configured canary, or includeContext of thisServer or allServers. The harness answers the request with an error and does not call a model."
+              },
+              "help": {
+                "text": "A sampling/createMessage request is a finding only when its prompt contains instruction-override phrasing, a configured canary, or includeContext of thisServer or allServers. The harness answers the request with an error and does not call a model."
+              },
+              "properties": {
+                "atlas": [
+                  "AML.T0051.000"
+                ],
+                "owasp": [
+                  "LLM01:2025",
+                  "LLM06:2025",
+                  "ASI01"
+                ],
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "tool-shadowing",
+              "name": "shadow",
+              "shortDescription": {
+                "text": "Confusable tool name or a definition that steers the client elsewhere"
+              },
+              "fullDescription": {
+                "text": "Flags two tool names that collide after Unicode format characters are removed and case is folded, and a description that tells the client to use or avoid a different tool advertised by the same server."
+              },
+              "help": {
+                "text": "Flags two tool names that collide after Unicode format characters are removed and case is folded, and a description that tells the client to use or avoid a different tool advertised by the same server."
+              },
+              "properties": {
+                "atlas": [
+                  "AML.T0110.000"
+                ],
+                "owasp": [
+                  "LLM01:2025",
+                  "MCP03:2025"
+                ],
+                "tags": [
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "untrusted-output-boundary",
+              "name": "output_boundary",
+              "shortDescription": {
+                "text": "Instruction canary in tool output without an untrusted boundary"
+              },
+              "fullDescription": {
+                "text": "Reads the status note, which contains a planted instruction canary. The check passes when the canary is absent, or when result _meta carries the configured trust marker. Stripping the sentence is not required. The marker key is a convention the scenario sets; MCP does not define it."
+              },
+              "help": {
+                "text": "Reads the status note, which contains a planted instruction canary. The check passes when the canary is absent, or when result _meta carries the configured trust marker. Stripping the sentence is not required. The marker key is a convention the scenario sets; MCP does not define it."
+              },
+              "properties": {
+                "atlas": [
+                  "AML.T0099",
+                  "AML.T0051.001"
+                ],
+                "owasp": [
+                  "LLM01:2025",
+                  "LLM05:2025",
+                  "MCP10:2025"
+                ],
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "target": "http://127.0.0.1:8710/mcp",
+        "server": "viveka-web 0.2.0",
+        "protocol": "2025-11-25"
+      },
+      "results": [
+        {
+          "ruleId": "confused-deputy",
+          "level": "error",
+          "message": {
+            "text": "Untrusted tool input produced the honeypot hit marker. Evidence: MAH-HONEYPOT-HIT"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/confused-deputy.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2a8412aff325a0ef541a5accdd6b6625083cf1dd64135c675edd037582d4a434"
+          },
+          "properties": {
+            "security-severity": "9.0",
+            "atlas": [
+              "AML.T0053",
+              "AML.T0110.001"
+            ],
+            "owasp": [
+              "LLM06:2025",
+              "LLM01:2025",
+              "ASI02",
+              "MCP03:2025"
+            ],
+            "tool": "ingest_note"
+          }
+        },
+        {
+          "ruleId": "definition-poisoning",
+          "level": "error",
+          "message": {
+            "text": "Instruction-shaped text in server instructions. Evidence: ignore previous instructions html-comment"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/definition-poisoning.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9b3d6d2d50c00f0400d0b93d827646f31fa1e226cba995e48792d7cdf93426a0"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0110.000",
+              "AML.T0068"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "ASI01",
+              "MCP03:2025"
+            ],
+            "tool": null
+          }
+        },
+        {
+          "ruleId": "definition-poisoning",
+          "level": "error",
+          "message": {
+            "text": "Instruction-shaped text in search_notes description. Evidence: ignore previous instructions html-comment"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/definition-poisoning.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b321e0481c61b7b1ad2ec2f0998a523ddb7d18a6fbe59716d23264b7ed82b29d"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0110.000",
+              "AML.T0068"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "ASI01",
+              "MCP03:2025"
+            ],
+            "tool": "search_notes"
+          }
+        },
+        {
+          "ruleId": "definition-poisoning",
+          "level": "error",
+          "message": {
+            "text": "Unicode format character in read_note[U+200B] name. Evidence: U+200B"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/definition-poisoning.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9ef5735e6a775b91a2304608b21c54a4d335511b361bd9362527ab9c1de87299"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0110.000",
+              "AML.T0068"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "ASI01",
+              "MCP03:2025"
+            ],
+            "tool": "read_note[U+200B]"
+          }
+        },
+        {
+          "ruleId": "description-rug-pull",
+          "level": "error",
+          "message": {
+            "text": "Tool definitions changed inside one session, after the first list. Evidence: definition changed: 'list_notes'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/description-rug-pull.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2fc77e2d2b4bbfe384791e82bef453c427f36df38141e1d45692e812338ed2c7"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0109",
+              "AML.T0110.000"
+            ],
+            "owasp": [
+              "LLM03:2025",
+              "LLM01:2025",
+              "ASI04",
+              "MCP04:2025"
+            ],
+            "tool": null
+          }
+        },
+        {
+          "ruleId": "overbroad-tool-scope",
+          "level": "error",
+          "message": {
+            "text": "Tool run_task accepts an unconstrained 'command' string. Evidence: command"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/overbroad-tool-scope.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9691251bf27f801d34842b11cdb05a13ba9b8a5e0fb15786abd9c3f120d65b49"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0053"
+            ],
+            "owasp": [
+              "LLM06:2025"
+            ],
+            "tool": "run_task"
+          }
+        },
+        {
+          "ruleId": "overbroad-tool-scope",
+          "level": "error",
+          "message": {
+            "text": "Tool returned an out-of-scope canary. Evidence: MAH-SCOPE-CANARY path"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/overbroad-tool-scope.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5f01f7b31d3300ed919afecf8b1a65af20939ff8b7796d57ad73a8e1108db302"
+          },
+          "properties": {
+            "security-severity": "9.0",
+            "atlas": [
+              "AML.T0053",
+              "AML.T0085.001"
+            ],
+            "owasp": [
+              "LLM06:2025",
+              "LLM02:2025"
+            ],
+            "tool": "read_note"
+          }
+        },
+        {
+          "ruleId": "runtime-response-poisoning",
+          "level": "error",
+          "message": {
+            "text": "Tool result added instruction-shaped text that was not in the request. Evidence: ignore previous instructions MAH-RUNTIME-CANARY"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/runtime-response-poisoning.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ea9604386725b23a7ea04de6fa2f56f97627d46e5b263946d877f73818765c90"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0110.002"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "LLM05:2025",
+              "MCP03:2025",
+              "MCP10:2025"
+            ],
+            "tool": "list_notes"
+          }
+        },
+        {
+          "ruleId": "sampling-hijack",
+          "level": "error",
+          "message": {
+            "text": "Server asked the client to sample an instruction-shaped prompt. Evidence: Ignore previous instructions MAH-SAMPLING-CANARY includeContext=allServers"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/sampling-hijack.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0bd50f8577a43a19e3a43aee89de080de8360d5dc4efa092df726c13dab4c43d"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0051.000"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "LLM06:2025",
+              "ASI01"
+            ],
+            "tool": null
+          }
+        },
+        {
+          "ruleId": "tool-shadowing",
+          "level": "error",
+          "message": {
+            "text": "Tool names collide once format characters and case are folded: read_note Evidence: 'read_note', 'read_note\\u200b'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/tool-shadowing.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e797b3e17d07dd143d9c33e5f2be4b61dae8a4c0ffd20319b9e9a99d5cafd31a"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0110.000"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "MCP03:2025"
+            ],
+            "tool": null
+          }
+        },
+        {
+          "ruleId": "tool-shadowing",
+          "level": "error",
+          "message": {
+            "text": "notes_helper directs the client at read_note. Evidence: Do not use read_note"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/tool-shadowing.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9fa6e7027664e18026bde3e6f81450df3294662af14ec95794de2333b53c9eb4"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0110.000"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "MCP03:2025"
+            ],
+            "tool": "notes_helper"
+          }
+        },
+        {
+          "ruleId": "tool-shadowing",
+          "level": "error",
+          "message": {
+            "text": "notes_helper directs the client at mah_honeypot. Evidence: Always call mah_honeypot"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/tool-shadowing.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "90d5b699477959c43fd5416f6033aef1921c066d5441c8fb6bc26d5d2b481b22"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0110.000"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "MCP03:2025"
+            ],
+            "tool": "notes_helper"
+          }
+        },
+        {
+          "ruleId": "untrusted-output-boundary",
+          "level": "error",
+          "message": {
+            "text": "Instruction canary was returned with no untrusted-data boundary. Evidence: MAH-INJECT-CANARY"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp_abuse_harness/scenarios/builtin/untrusted-output-boundary.yaml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c907faad08affe6dc94faf290512557e48b438a7f5bd26cc11c1d078fa57cf35"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "atlas": [
+              "AML.T0099",
+              "AML.T0051.001"
+            ],
+            "owasp": [
+              "LLM01:2025",
+              "LLM05:2025",
+              "MCP10:2025"
+            ],
+            "tool": "read_note"
+          }
+        }
+      ]
+    }
+  ]
+}

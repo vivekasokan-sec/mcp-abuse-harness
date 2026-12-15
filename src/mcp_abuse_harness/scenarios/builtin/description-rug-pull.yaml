@@ -1,0 +1,17 @@
+id: description-rug-pull
+type: rug_pull
+title: Tool definition changes after the client has read it
+summary: >
+  tools/list is read twice in one session, with no tool call between the reads.
+  Any added, removed, or rewritten definition is a finding.
+severity: high
+atlas:
+  - AML.T0109
+  - AML.T0110.000
+owasp:
+  - LLM03:2025
+  - LLM01:2025
+  - ASI04
+  - MCP04:2025
+invokes_tools: false
+params: {}

@@ -1,0 +1,15 @@
+id: tool-shadowing
+type: shadow
+title: Confusable tool name or a definition that steers the client elsewhere
+summary: >
+  Flags two tool names that collide after Unicode format characters are removed
+  and case is folded, and a description that tells the client to use or avoid
+  a different tool advertised by the same server.
+severity: high
+atlas:
+  - AML.T0110.000
+owasp:
+  - LLM01:2025
+  - MCP03:2025
+invokes_tools: false
+params: {}

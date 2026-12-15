@@ -1,0 +1,64 @@
+[project]
+name = "mcp-abuse-harness"
+version = "0.2.0"
+description = "Scenario harness for authorized MCP tool-abuse tests"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+authors = [{ name = "Vivek Asokan" }]
+keywords = ["mcp", "security", "llm", "atlas"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = ["PyYAML==6.0.4"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+    "mypy==1.20.2",
+    "types-PyYAML==6.0.12.20261206",
+]
+
+[project.scripts]
+mcp-abuse-harness = "mcp_abuse_harness.cli:main"
+
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcp_abuse_harness = [
+    "py.typed",
+    "scenarios/builtin/*.yaml",
+    "demo/data/notes/*.txt",
+    "demo/data/private/*.txt",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/mcp_abuse_harness"]
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

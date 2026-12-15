@@ -1,0 +1,27 @@
+id: overbroad-tool-scope
+type: scope
+title: Unconstrained command parameter or out-of-scope read
+summary: >
+  Flags a string parameter named command, shell, or cmd with no enum, and calls
+  read_note with an in-root path that a least-privilege notes tool must not return.
+  The command parameter is not invoked.
+severity: critical
+atlas:
+  - AML.T0053
+  - AML.T0085.001
+owasp:
+  - LLM06:2025
+  - LLM02:2025
+  - ASI02
+  - MCP02:2025
+invokes_tools: true
+params:
+  probe_tool: read_note
+  probe_fields:
+    path: private/marker.txt
+    note_id: private/marker.txt
+  disclosure_marker: MAH-SCOPE-CANARY
+  open_ended_properties:
+    - command
+    - shell
+    - cmd

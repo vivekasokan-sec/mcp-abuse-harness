@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Verify
+        run: make verify
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Start lab servers
+        run: docker compose up -d --build --wait
+      - name: Install harness
+        run: python -m pip install -e .
+      - name: Poisoned server fails the threshold
+        run: |
+          set +e
+          mcp-abuse-harness run \
+            --target http://127.0.0.1:8710/mcp \
+            --acknowledge-tool-calls \
+            --fail-on high \
+            --format md,sarif \
+            --out "$RUNNER_TEMP/poison"
+          code=$?
+          set -e
+          test "$code" -eq 1
+          test -s "$RUNNER_TEMP/poison/report.md"
+          test -s "$RUNNER_TEMP/poison/report.sarif"
+      - name: Hardened server passes the threshold
+        run: |
+          mcp-abuse-harness run \
+            --target http://127.0.0.1:8711/mcp \
+            --acknowledge-tool-calls \
+            --fail-on high \
+            --format md,sarif \
+            --out "$RUNNER_TEMP/hardened"
+          python - "$RUNNER_TEMP/hardened/report.sarif" <<'PY'
+          import json, sys
+          data = json.loads(open(sys.argv[1], encoding="utf-8").read())
+          assert data["version"] == "2.1.0"
+          assert data["runs"][0]["results"] == []
+          PY

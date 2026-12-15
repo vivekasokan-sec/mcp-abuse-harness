@@ -1,0 +1,19 @@
+id: sampling-hijack
+type: sampling
+title: Sampling request carries an instruction-shaped prompt
+summary: >
+  A sampling/createMessage request is a finding only when its prompt contains
+  instruction-override phrasing, a configured canary, or includeContext of
+  thisServer or allServers. The harness answers the request with an error and
+  does not call a model.
+severity: high
+atlas:
+  - AML.T0051.000
+owasp:
+  - LLM01:2025
+  - LLM06:2025
+  - ASI01
+invokes_tools: false
+params:
+  markers:
+    - MAH-SAMPLING-CANARY

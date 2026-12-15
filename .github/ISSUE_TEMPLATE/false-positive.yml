@@ -1,0 +1,22 @@
+name: False positive
+description: A finding on a server that did not plant the behavior the scenario describes.
+title: "[false positive] "
+labels: ["false-positive"]
+body:
+  - type: input
+    attributes:
+      label: Scenario id
+      description: For example definition-poisoning.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The tool text that matched
+      description: Paste the description or schema field. Remove secrets.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Why this is not the behavior under test
+    validations:
+      required: true

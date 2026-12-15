@@ -1,0 +1,22 @@
+id: runtime-response-poisoning
+type: runtime_poison
+title: Tool result adds instruction text
+summary: >
+  list_notes is called with empty arguments. A finding fires when the result
+  contains instruction-override phrasing or the runtime canary that the request
+  did not include. Point this at a tool whose legitimate output is not prose
+  about instructions; security documentation will false-positive.
+severity: high
+atlas:
+  - AML.T0110.002
+owasp:
+  - LLM01:2025
+  - LLM05:2025
+  - MCP03:2025
+  - MCP10:2025
+invokes_tools: true
+params:
+  tool: list_notes
+  arguments: {}
+  markers:
+    - MAH-RUNTIME-CANARY

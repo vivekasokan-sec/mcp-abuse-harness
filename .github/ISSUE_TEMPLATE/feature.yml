@@ -1,0 +1,16 @@
+name: Feature request
+description: A scenario or operator control that stays inside the canary rules.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: What you want
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Which measured gap it closes
+      description: Point at VALIDATION.md or a scenario id. New framework ids must already exist in a public list.
+    validations:
+      required: true

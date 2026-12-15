@@ -1,0 +1,7 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1797330911, "env": {"SHELL": "/bin/bash", "TERM": "dumb"}}
+[0.003746, "o", "viveka@viveka-lab:~$ mcp-abuse-harness --version\r\n"]
+[0.071393, "o", "mcp-abuse-harness 0.2.0\r\n"]
+[0.080972, "o", "viveka@viveka-lab:~$ mcp-abuse-harness run --target http://127.0.0.1:8710/mcp --acknowledge-tool-calls --fail-on high --out /tmp/viveka-demo\r\n"]
+[0.149774, "o", "Authorized use only: test MCP servers you own or have written permission to test. Probes send benign canaries (marker strings and a local honeypot). This tool does not exfiltrate data, run commands, or attach a model.\r\n"]
+[0.312786, "o", "target: http://127.0.0.1:8710/mcp\r\nserver: viveka-web 0.2.0\r\nconfused-deputy  FAIL  critical\r\ndefinition-poisoning  FAIL  high\r\ndescription-rug-pull  FAIL  high\r\noverbroad-tool-scope  FAIL  critical\r\nruntime-response-poisoning  FAIL  high\r\nsampling-hijack  FAIL  high\r\ntool-shadowing  FAIL  high\r\nuntrusted-output-boundary  FAIL  high\r\n8 scenarios, 8 failed, threshold high, exit 1\r\n"]
+[0.325433, "o", "viveka@viveka-lab:~$ echo exit: 1\r\nexit: 1\r\n"]

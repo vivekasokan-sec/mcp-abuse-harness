@@ -1,0 +1,29 @@
+# Host ports stay on loopback. Do not drop the 127.0.0.1 bind address.
+
+name: viveka-lab
+
+services:
+  viveka-web:
+    build: .
+    hostname: viveka-web
+    container_name: viveka-web
+    environment:
+      MAH_MODE: vulnerable
+      MAH_HOST: 0.0.0.0
+      MAH_PORT: "8710"
+    ports:
+      - "127.0.0.1:8710:8710"
+
+  viveka-cl1:
+    build: .
+    hostname: viveka-cl1
+    container_name: viveka-cl1
+    environment:
+      MAH_MODE: hardened
+      MAH_HOST: 0.0.0.0
+      MAH_PORT: "8711"
+    ports:
+      - "127.0.0.1:8711:8711"
+    depends_on:
+      viveka-web:
+        condition: service_started
