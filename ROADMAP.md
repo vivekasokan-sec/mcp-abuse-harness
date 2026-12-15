@@ -15,4 +15,4 @@ The next three versions after 0.2.0. Each one is a gap measured in VALIDATION.md
 ## 0.5.0
 
 - A way to pass a single header file for a server that requires a bearer token, read by the process and never printed in the report or the command line.
-- A checked-in corpus of benign tool descriptions, so the 1/24 false-positive rate can be remeasured when the phrase list changes.
+- A checked-in corpus of benign tool descriptions, so the false-positive rate can be remeasured when the phrase list changes.

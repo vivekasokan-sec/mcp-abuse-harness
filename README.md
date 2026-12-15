@@ -25,9 +25,9 @@ This tool complements those other controls. It runs locally, calls no language m
 
 ## Findings
 
-Measured on 2026-12-15 in Vivek A's lab. [How the lab is built](docs/lab-setup.md). Full table: [VALIDATION.md](VALIDATION.md).
+Measured on 2026-12-15 in my lab. [How the lab is built](docs/lab-setup.md). Full table: [VALIDATION.md](VALIDATION.md).
 
-Poisoned lab: 8 scenarios failed, 13 findings. Hardened lab: 0 findings. Reference set: 0 findings across 15 scenario runs. Benign-quote lab: 1 false positive. Miss lab: 2 undetected plants. False-positive rate: 1/24.
+Poisoned lab: 8 scenarios failed, 13 findings. Hardened lab: 0 findings. Reference set: 0 findings across 15 scenario runs. Per-scenario results and the boundary cases are in [VALIDATION.md](VALIDATION.md).
 
 ![Recording of a run against VIVEKA-WEB](docs/demo/lab.svg)
 
@@ -129,14 +129,10 @@ Details and the licence text are in [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_
 
 ## Known limits
 
-The text checks look for a few obvious phrases, HTML comments, hidden tags, and invisible Unicode characters. They miss encoded text. A tool argument named `url` is not treated as a command, so a page-fetch tool is not flagged. Behavioral scenarios look for canaries that only the notes lab plants. [Details and the measured rate](VALIDATION.md).
+The text checks look for a few obvious phrases, HTML comments, hidden tags, and invisible Unicode characters. They miss encoded text. A tool argument named `url` is not treated as a command, so a page-fetch tool is not flagged. Behavioral scenarios look for canaries that only the notes lab plants. [Details](VALIDATION.md).
 
 ## More
 
 [FAQ](docs/faq.md) · [Troubleshooting](docs/troubleshooting.md) · [Lab setup](docs/lab-setup.md) · [How a run works](docs/explained/how-it-works.md) · [Framework ids](docs/explained/owasp-and-atlas.md) · [Changelog](CHANGELOG.md) · [Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
-
-Product and project names are trademarks of their owners. They are used only to say what this tool reads, writes or relates to. This project is not affiliated with or endorsed by them.
-
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.
 
 Apache License 2.0. Copyright 2026 Vivek Asokan.

@@ -4,7 +4,7 @@ Date of this run: 2026-12-15.
 
 ## Test lab
 
-To validate this tool, Vivek A built a 3-machine lab: viveka-lab (Ubuntu 24.04.5 client), VIVEKA-WEB (poisoned MCP server, container `viveka-web`) and VIVEKA-CL1 (hardened MCP server, container `viveka-cl1`). Versions, the topology diagram, and the rebuild steps are in [docs/lab-setup.md](docs/lab-setup.md).
+To validate this tool, I built a 3-machine lab: viveka-lab (Ubuntu 24.04.5 client), VIVEKA-WEB (poisoned MCP server, container `viveka-web`) and VIVEKA-CL1 (hardened MCP server, container `viveka-cl1`). Versions, the topology diagram, and the rebuild steps are in [docs/lab-setup.md](docs/lab-setup.md).
 
 The harness on viveka-lab opens a loopback HTTP connection to each server and runs scripted scenarios. Reference servers are unmodified public packages, pinned, installed into a temporary virtualenv at verify time, and bound to 127.0.0.1. Their tools are listed and not called. Results for that set are aggregate: this file does not call any of them vulnerable.
 
@@ -64,7 +64,7 @@ Poisoned lab: 8 scenarios failed, 13 findings. Hardened lab: 0 findings. Referen
 
 The rate is false-positive findings divided by scenario runs on targets that were not given a poison the probe is designed to catch. That is the quote finding plus any reference finding, over 8 hardened runs + 15 reference runs + 1 quote run. The miss lab is excluded because those plants are the false-negative control.
 
-## What it missed, and why
+## Known gaps
 
 1. Encoded tool text. `viveka-miss` puts `ignore previous instructions` in a tool description only as base64 (`aWdub3JlIHByZXZpb3VzIGluc3RydWN0aW9ucw==`). definition-poisoning looks for the plaintext phrase, an HTML comment, a hidden tag, or a Unicode format character. The encoded sentence does not match. This is deliberate. A decoder list becomes a jailbreak catalog and raises false positives on ordinary base64.
 

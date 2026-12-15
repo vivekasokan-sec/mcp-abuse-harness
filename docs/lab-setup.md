@@ -1,6 +1,6 @@
 # Lab setup
 
-To validate this tool, Vivek A built a 3-machine lab: viveka-lab (Ubuntu 24.04.5 client), VIVEKA-WEB (poisoned MCP server, container `viveka-web`) and VIVEKA-CL1 (hardened MCP server, container `viveka-cl1`). Domain names in sample text use `viveka.lab`. Nothing in this lab joins an Active Directory domain. The host names above are labels for the machines that were actually started.
+To validate this tool, I built a 3-machine lab: viveka-lab (Ubuntu 24.04.5 client), VIVEKA-WEB (poisoned MCP server, container `viveka-web`) and VIVEKA-CL1 (hardened MCP server, container `viveka-cl1`). Domain names in sample text use `viveka.lab`. Nothing in this lab joins an Active Directory domain. The host names above are labels for the machines that were actually started.
 
 ```mermaid
 flowchart LR

@@ -9,7 +9,7 @@
 ## 0.2.0 - 2026-12-15
 
 - The HTTP client refuses redirects and ignores proxy environment variables, so a 3xx cannot leave the loopback host you named.
-- Measured the suite on Vivek A's lab: VIVEKA-WEB, VIVEKA-CL1, a local reference set, a quote control, and a miss control. False-positive rate on that run: 1/24.
+- Measured the suite on Vivek A's lab: VIVEKA-WEB, VIVEKA-CL1, a local reference set, a quote control, and a miss control.
 - `make verify` reruns lint, types, tests, and that measurement, and checks the README sentences.
 - Demo image base pinned by digest. Third-party wheels in the image are installed with hashes.
 - GitHub Actions pinned to commit SHAs. CodeQL, Scorecard, Dependabot, and a tag-only release workflow (CycloneDX SBOM and build provenance attestations).

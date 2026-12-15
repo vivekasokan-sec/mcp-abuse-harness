@@ -20,7 +20,7 @@ Both modes use the same path jail. Vulnerable mode's over-broad read is an autho
 
 ## Reporting
 
-Use the host's private vulnerability reporting once this repository is published. Until then, report privately to the maintainer through the repository host. Do not open a public issue for an unfixed problem that escapes the demo jail.
+Use the host's private vulnerability reporting. Do not open a public issue for an unfixed problem that escapes the demo jail.
 
 Give the version, the mode, and a minimal reproduction. Do not include live credentials.
 
