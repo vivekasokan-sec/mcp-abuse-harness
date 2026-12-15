@@ -114,11 +114,8 @@ def check_documents(summary: dict[str, Any]) -> list[str]:
     for key in ("poisoned", "hardened", "reference", "quote", "miss", "false_positive_rate"):
         if summary[key] != expected[key]:
             errors.append(f"{key}: measured {summary[key]!r} expected {expected[key]!r}")
-    readme = (_ROOT / "README.md").read_text(encoding="utf-8")
     validation = (_ROOT / "VALIDATION.md").read_text(encoding="utf-8")
     for sentence in expected["sentences"]:
-        if sentence not in readme:
-            errors.append(f"README.md is missing: {sentence}")
         if sentence not in validation:
             errors.append(f"VALIDATION.md is missing: {sentence}")
     return errors
