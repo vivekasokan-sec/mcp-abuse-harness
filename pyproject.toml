@@ -24,7 +24,7 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.8",
     "mypy==1.20.2",
-    "types-PyYAML==6.0.12.20261206",
+    "types-PyYAML==6.0.12.20261223",
 ]
 
 [project.scripts]
