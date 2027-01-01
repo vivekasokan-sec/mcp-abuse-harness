@@ -1,7 +1,7 @@
 # Third-party wheels for the demo image. The local project is installed
 # afterwards with --no-deps --no-build-isolation.
-PyYAML==6.0.4 \
-    --hash=sha256:622aa875fa6533f25fedcffe23079357d65a690d462200afed5d8e9d0e01ebee
+PyYAML==6.0.5 \
+    --hash=sha256:de71486f7196b2a0300b1df9688baefd98f4795ef18d9b67d0b284a62bec6fae
 setuptools==84.2.1 \
     --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
 wheel==0.48.0 \

@@ -34,7 +34,7 @@ pip install -e ".[dev]"
 mcp-abuse-harness --version
 ```
 
-Expected: `mcp-abuse-harness 0.2.0`.
+Expected: `mcp-abuse-harness 0.2.1`.
 
 2. Run the full check. This also starts the poisoned and hardened servers inside the test process, so you do not need the containers for the numbers.
 
@@ -75,7 +75,7 @@ mcp-abuse-harness run \
 echo "exit: $?"
 ```
 
-Expected: eight `FAIL` lines and `exit: 1`. The report server line is `viveka-web 0.2.0`.
+Expected: eight `FAIL` lines and `exit: 1`. The report server line is `viveka-web 0.2.1`.
 
 4. Score VIVEKA-CL1.
 

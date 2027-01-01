@@ -1,6 +1,6 @@
 [project]
 name = "mcp-abuse-harness"
-version = "0.2.0"
+version = "0.2.1"
 description = "Scenario harness for authorized MCP tool-abuse tests"
 readme = "README.md"
 requires-python = ">=3.11"

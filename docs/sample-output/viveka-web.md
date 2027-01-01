@@ -1,7 +1,7 @@
 # mcp-abuse-harness report
 
 - Target: `http://127.0.0.1:8710/mcp`
-- Server: viveka-web 0.2.0
+- Server: viveka-web 0.2.1
 - Protocol: 2025-11-25
 - Scenarios: 8
 - Failed: 8

@@ -46,7 +46,7 @@ pip install -e ".[dev]"
 mcp-abuse-harness --version
 ```
 
-Expected: `mcp-abuse-harness 0.2.0`.
+Expected: `mcp-abuse-harness 0.2.1`.
 
 2. Check the project. The first run needs network.
 

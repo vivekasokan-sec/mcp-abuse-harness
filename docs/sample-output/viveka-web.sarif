@@ -6,7 +6,7 @@
       "tool": {
         "driver": {
           "name": "mcp-abuse-harness",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "rules": [
             {
               "id": "confused-deputy",
@@ -234,7 +234,7 @@
       ],
       "properties": {
         "target": "http://127.0.0.1:8710/mcp",
-        "server": "viveka-web 0.2.0",
+        "server": "viveka-web 0.2.1",
         "protocol": "2025-11-25"
       },
       "results": [

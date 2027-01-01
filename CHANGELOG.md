@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 - 2027-01-01
 
+- Updated PyYAML from 6.0.4 to 6.0.5, ruff from 0.17.7 to 0.17.8, and types-PyYAML from 6.0.12.20261206 to 6.0.12.20261223.
+- Refreshed `requirements/docker.lock` and its PyYAML hash to match PyYAML 6.0.5.
 - README reorganized around the problem, the measured lab results, and credits.
 - NOTICE and THIRD_PARTY.md added. MCP Top 10 catalog entries are identifiers only.
 - The release wheel build uses `--no-build-isolation` so setuptools and wheel come from the hashed lock.
